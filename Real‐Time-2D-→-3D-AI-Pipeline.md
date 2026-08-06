@@ -10,7 +10,7 @@ The engine no longer ships one depth number per pixel: it ships a **four‑chann
 
 ## Visual pipeline overview
 
-![alt](https://github.com/5ymph0en1x/SyLC/blob/main/images/pipeline_demo.jpg)
+![Depth estimation and stereo synthesis demonstration](https://github.com/5ymph0en1x/SyLC/blob/main/images/pipeline_demo.jpg)
 
 ---
 
@@ -18,19 +18,7 @@ The engine no longer ships one depth number per pixel: it ships a **four‑chann
 
 Every visible surface (embedded preview, framepack window, projector eyes, the Glasses signal) keeps its own D3D11 resources — but geometry is computed once, by a single process‑wide service. One surface holds a renewable *leader lease* and feeds the service; every surface consumes the same immutable, versioned map. If inference falls behind the video, the previous map simply serves again — playback never notices.
 
-![alt](https://github.com/5ymph0en1x/SyLC/blob/main/images/illu2.png)
-
-> **Version 5.2.0** · 1 Aug 2026  
-> *Technical overview of the depth estimation, surface memory, and GPU re-projection pipeline.*
-
-**SyLC turns flat video into 3D — live, while it plays.**  
-The engine no longer ships one depth number per pixel: it ships a **four-channel geometry analysis**, on an inference grid that now matches the shape of your film.
-
----
-
-## The pipeline: render threads and one shared depth brain
-
-Every visible surface (embedded preview, framepack window, projector eyes, the Glasses signal) keeps its own D3D11 resources — but geometry is computed once, by a single process‑wide service. One surface holds a renewable *leader lease* and feeds the service; every surface consumes the same immutable, versioned map. If inference falls behind the video, the previous map simply serves again — playback never notices.
+![Shared depth service and rendering surfaces](https://github.com/5ymph0en1x/SyLC/blob/main/images/illu2.png)
 
 | Stage | Component | Description |
 |-------|-----------|-------------|
