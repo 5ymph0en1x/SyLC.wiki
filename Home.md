@@ -17,16 +17,16 @@ That is the short version. The longer version contains decoded-picture buffers, 
 
 | You want to… | Start here |
 |---|---|
-| Watch a film without first earning a degree in video compression | **[[Getting started|Getting-Started]]** |
-| Know whether a file is MVC, SBS, MV-HEVC or merely wearing a suspicious trench coat | **[[Media formats and 3D modes|Media-Formats-and-3D-Modes]]** |
-| Open a disc, BDMV folder or ISO — or rescue one before the optical drive develops opinions | **[[Blu-ray, ISO and disc archiving|Blu-ray-ISO-and-Disc-Archiving]]** |
-| Turn a flat film into live stereoscopic 3D | **[[Real-time 2D→3D AI pipeline|Real‐Time-2D-→-3D-AI-Pipeline]]** |
-| Understand how HDR reaches the display without an SDR detour | **[[HDR and native rendering|HDR-and-Native-Rendering]]** |
-| Follow a compressed frame from container bytes to two synchronized eyes | **[[Architecture: from bits to two eyes|Architecture-From-Bits-to-Two-Eyes]]** |
-| Stream to a Quest or export an Apple-compatible spatial `.mov` | **[[SyLC Cast and MV-HEVC export|SyLC-Cast-and-MV-HEVC-Export]]** |
-| Compile the decoder, native module and portable application | **[[Building from source|Building-from-Source]]** |
-| Diagnose a stubborn source or collect a useful bug report | **[[Troubleshooting and diagnostics|Troubleshooting-and-Diagnostics]]** |
-| See what “correct” means when pixels, timing and regressions are involved | **[[Engineering standards and validation|Engineering-Standards-and-Validation]]** |
+| Watch a film without first earning a degree in video compression | **[Getting started](Getting-Started)** |
+| Know whether a file is MVC, SBS, MV-HEVC or merely wearing a suspicious trench coat | **[Media formats and 3D modes](Media-Formats-and-3D-Modes)** |
+| Open a disc, BDMV folder or ISO — or rescue one before the optical drive develops opinions | **[Blu-ray, ISO and disc archiving](Blu-ray-ISO-and-Disc-Archiving)** |
+| Turn a flat film into live stereoscopic 3D | **[Real-time 2D→3D AI pipeline](Real‐Time-2D-→-3D-AI-Pipeline)** |
+| Understand how HDR reaches the display without an SDR detour | **[HDR and native rendering](HDR-and-Native-Rendering)** |
+| Follow a compressed frame from container bytes to two synchronized eyes | **[Architecture: from bits to two eyes](Architecture-From-Bits-to-Two-Eyes)** |
+| Stream to a Quest or export an Apple-compatible spatial `.mov` | **[SyLC Cast and MV-HEVC export](SyLC-Cast-and-MV-HEVC-Export)** |
+| Compile the decoder, native module and portable application | **[Building from source](Building-from-Source)** |
+| Diagnose a stubborn source or collect a useful bug report | **[Troubleshooting and diagnostics](Troubleshooting-and-Diagnostics)** |
+| See what “correct” means when pixels, timing and regressions are involved | **[Engineering standards and validation](Engineering-Standards-and-Validation)** |
 
 ---
 
@@ -88,4 +88,3 @@ The result is technical software with a user-facing conscience: fast paths are n
 ---
 
 <p align="center"><em>Because 3D still matters.</em></p>
-
