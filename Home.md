@@ -4,7 +4,7 @@
 > MVC Blu-rays, packed stereo, MV-HEVC and ordinary 2D video — decoded honestly, rendered natively, and never asked to pretend that one eye is two.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/5ymph0en1x/SyLC/main/GUI.jpg" alt="SyLC 3D Player interface" width="920" />
+  <img src="https://raw.githubusercontent.com/5ymph0en1x/SyLC/main/assets/GUI.jpg" alt="SyLC 3D Player interface" width="920" />
 </p>
 
 SyLC is a free, open-source stereoscopic player for Windows. It reconstructs both views of H.264/MVC content with its own decoder, handles modern HEVC and MV-HEVC sources, preserves HDR through a native Direct3D 11 renderer, and can even synthesize stereo depth from an ordinary 2D film in real time.
