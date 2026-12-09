@@ -38,10 +38,12 @@ Resolution does not identify HDR. A 4K stream can be SDR; a lower-resolution str
 | Signal property | Typical value | Renderer consequence |
 |---|---|---|
 | Transfer | SMPTE ST 2084 / PQ | Convert code values through the PQ EOTF to absolute luminance |
+| Transfer | ARIB STD-B67 / HLG | Decode with the BT.2100 reference (a 1000 cd/m² display), then the same HDR path as PQ |
 | Primaries | BT.2020 | Convert wide-gamut linear RGB into the scRGB output basis |
 | Matrix | BT.2020 non-constant luminance | Use the matching YUV→RGB transform |
 | Bit depth | 10-bit, often P010 | Upload through the 16-bit plane path with the correct scale |
 | SDR metadata | BT.709 and conventional transfer | Use the SDR branch without pretending it is PQ |
+| Range and matrix of SDR | Video range; untagged HD | Expand the video range for the stream's bit depth; an untagged HD stream is BT.709, an untagged SD one BT.601 |
 
 Dolby Vision profiles with an HDR10-compatible base layer can play through that base layer. Dynamic RPU metadata is not applied; the fallback is explicit HDR10 compatibility, not full Dolby Vision rendering.
 
@@ -62,16 +64,44 @@ PQ itself is not stored in the swapchain as “still-PQ pixels.” The shader de
 
 ---
 
-## SDR displays and tone mapping
+## Which windows get HDR, and how bright
 
-When the target output is not HDR-capable, the renderer uses its SDR branch. HDR sources must be mapped into the SDR display range rather than sent as unprocessed PQ, which would appear dim and washed out.
+The HDR path is taken by **an HDR film on a display in HDR**, and by nothing
+else. An SDR film keeps the SDR path on every display. SyLC asks Windows for
+the HDR state of the screen each window is on (its "advanced colour" state): a
+screen in Windows 11's automatic colour management, wide colour on an SDR
+panel, is not taken for HDR. A window that moves to another display, or a Dual
+Projector window opened mid-film, takes its own display's path. Since 5.5.2 the
+frame-packed 3D window says which one in its title: **"3D Frame-Packed Output
+— HDR"** or **"— SDR"**.
 
-This gives two intentionally different outcomes:
+> Before 5.5.2 the player misread Windows' answer and took every display for
+> SDR: HDR films were always converted.
+
+On an HDR display, the film is fitted to the panel. Windows tells the player
+the display's peak, and the film's highlights above it are folded in with the
+ITU-R BT.2390 curve instead of being cut by the panel. How bright the film is
+shown is a choice, in **Picture format → HDR brightness**:
+
+| Level | What it does |
+|---|---|
+| *As mastered* | The film's own absolute light — right for a dark room |
+| *Brighter* | Halfway to the desktop's brightness |
+| *Like the desktop* (default) | The film at the scale Windows uses for every SDR picture, the brightness you set for the desktop; never below the mastering |
+
+Subtitles follow the same brightness and folding, so they sit at the film's
+white; the playback controls stay at Windows' SDR brightness.
+
+On an SDR display, an HDR film is converted to SDR with the same BT.2390 curve
+(to a 100 cd/m² white, then the BT.1886 display encoding), which comes close
+to a studio's own SDR grade. The SDR export of an HDR film uses that very
+function, drawn off screen (see [[SyLC Cast and MV-HEVC export|SyLC-Cast-and-MV-HEVC-Export]]).
 
 | Environment | Intended result |
 |---|---|
-| Windows HDR enabled on an HDR display | PQ/BT.2020 source preserved through the HDR path |
-| SDR display or HDR output disabled | Controlled SDR rendering of the source |
+| HDR film, Windows HDR on for that display | HDR path, fitted to the display, at the chosen HDR brightness |
+| HDR film, SDR display or HDR off | BT.2390 conversion to SDR |
+| SDR film, any display | SDR path, colours decoded as tagged |
 
 If both paths look identical on genuinely HDR material, something upstream or downstream is probably flattening the signal. If the HDR path looks uniformly grey, suspect a transfer-function mismatch before blaming the film's colourist.
 
@@ -125,11 +155,19 @@ For the full thread and buffer model, see [[Architecture: from bits to two eyes|
 - Confirm the display itself entered its HDR mode.
 - Test a file with known PQ/BT.2020 metadata.
 - Make sure no capture, remote-desktop or mirroring layer has converted the desktop to SDR.
-- Compare the automatic path with the renderer override `SYLC_NATIVE_HDR=1` or `SYLC_NATIVE_HDR=0` for diagnosis only.
+- Look at the 3D window's title: it ends with "— HDR" only when the HDR path is really in use.
+- `SYLC_NATIVE_HDR=0` forces the SDR path, for diagnosis only.
+
+### The HDR picture looks too dark
+
+- Check **Picture format → HDR brightness**: *As mastered* is the film's absolute light, dim next to a bright desktop; *Like the desktop* matches it.
+- Do not judge by a screenshot. Windows' own capture tools (Win+Shift+S and the like) convert an HDR screen to SDR with a white of 80 cd/m², so the capture looks much brighter than the panel. The Xbox Game Bar keeps an HDR capture.
+- `SYLC_HDR_DISPLAY_ADAPT=0` shows the film's absolute light again, without fitting it to the display.
 
 ### The image clips or looks over-bright
 
 - Check the display's HDR calibration and desktop SDR-white setting.
+- Try **HDR brightness → As mastered**: *Like the desktop* follows the desktop's brightness, which may be set high.
 - Disable display-side “dynamic contrast” experiments while diagnosing.
 - Verify that the source is not tagged PQ while containing SDR values.
 
