@@ -98,7 +98,10 @@ See [[Blu-ray, ISO and disc archiving|Blu-ray-ISO-and-Disc-Archiving]] for the r
 - Enable HDR for that display in Windows.
 - Confirm the display reports its HDR mode.
 - Test known PQ/BT.2020 content.
-- Temporarily compare `SYLC_NATIVE_HDR=1` and `SYLC_NATIVE_HDR=0` to identify the selected branch.
+- Read the 3D window's title: since 5.5.2 it ends with "— HDR" or "— SDR", the path really in use. Only an HDR film on a display in HDR takes the HDR path; an SDR film stays SDR everywhere.
+- Too dark or too bright on an HDR display: **Picture format → HDR brightness** (*As mastered*, *Brighter*, *Like the desktop*).
+- A Windows screenshot (Win+Shift+S) of an HDR screen is converted to SDR and looks brighter than the panel: do not judge by it.
+- `SYLC_NATIVE_HDR=0` forces the SDR branch for a comparison.
 - Disable remote desktop, capture filters and display-side dynamic processing during the test.
 - Record source primaries, transfer, matrix, range and bit depth from the log/probe.
 
@@ -168,7 +171,10 @@ Check eligibility first:
 - x265 and MP4Box present in the packaged tools tree;
 - ffmpeg and ffprobe discoverable;
 - even per-eye dimensions suitable for 4:2:0;
-- enough free space for temporary and staged output.
+- enough free space for temporary and staged output;
+- to keep HDR while re-encoding: an NVIDIA GPU and driver that encode two-view HEVC in 10 bits (otherwise HDR is kept by the direct copy only; *Convert to SDR* always works).
+
+A choice that cannot run is greyed in the range bar and in the export menu, with its reason in the tooltip.
 
 If validation refuses the final file, keep the log. The refusal is a success of the safety system: it prevented a plausible-looking one-eye or partial output from replacing the destination.
 
