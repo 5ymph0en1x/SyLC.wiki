@@ -102,6 +102,8 @@ For the full mechanism, see [[Real-time 2D→3D AI pipeline|Real‐Time-2D-→-3
 
 The A/V trim is remembered. Use it to compensate for the latency of your actual audio chain, especially an AVR, Bluetooth device or projector that adds processing behind SyLC's back.
 
+While the **range bar** is open (export menu → *Export a range…*), `I` / `O` set IN / OUT on the picture shown, `←` / `→` move the last mark (`Shift`: a second), `Enter` exports and `Esc` closes the bar. See [[SyLC Cast and MV-HEVC export|SyLC-Cast-and-MV-HEVC-Export]].
+
 Hover the timeline to preview the landing frame. On supported sources the preview is decoded in-process by the same family of engine used for playback, and clicking lands on the frame you were shown — a small courtesy that seek bars have somehow spent decades treating as optional.
 
 ---
